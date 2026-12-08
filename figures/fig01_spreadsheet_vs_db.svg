@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="355" viewBox="0 0 760 355" role="img" fill="#0f172a">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 11.5px; font-weight: 700; fill: #475569; }
+      .lbl { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .sm { font-size: 10.5px; fill: #475569; }
+      .cell { font-size: 10px; fill: #0f172a; }
+      .hdr { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+
+  </defs>
+  <rect width="760" height="355" fill="#ffffff" rx="8"/>
+<text x="20" y="26" class="title">Spreadsheets vs. Relational Databases: Why Structure Prevents Silent Data Bugs</text>
+  <rect x="16" y="42" width="354" height="296" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="28" y="64" font-size="12" font-weight="700" fill="#dc2626">A. Flat Spreadsheet (Copy-Paste Duplication)</text>
+  <text x="28" y="80" class="sm">Member details repeated on every single checkout row</text>
+  <text x="26" y="100" font-size="11" font-weight="700" fill="#dc2626">lending_sheet_FINAL_v3.xlsx</text>
+  <rect x="26" y="106" width="334" height="22" rx="4" fill="#dc2626"/>
+  <rect x="26" y="124" width="334" height="4" fill="#dc2626"/>
+  <text x="32" y="121" class="hdr">Loan</text>
+  <text x="68" y="121" class="hdr">Member</text>
+  <text x="144" y="121" class="hdr">Email</text>
+  <text x="286" y="121" class="hdr">Item</text>
+  <rect x="26" y="128" width="334" height="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="32" y="143" class="cell">101</text>
+  <text x="68" y="143" class="cell">Maya Chen</text>
+  <line x1="62" y1="128" x2="62" y2="150" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="144" y="143" class="cell">maya@example.com</text>
+  <line x1="138" y1="128" x2="138" y2="150" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="286" y="143" class="cell">Hammer Drill</text>
+  <line x1="280" y1="128" x2="280" y2="150" stroke="#cbd5e1" stroke-width="0.6"/>
+  <rect x="26" y="150" width="334" height="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="32" y="165" class="cell">102</text>
+  <text x="68" y="165" class="cell">Maya Chen</text>
+  <line x1="62" y1="150" x2="62" y2="172" stroke="#cbd5e1" stroke-width="0.6"/>
+  <rect x="139" y="151" width="140" height="20" fill="#fee2e2"/>
+  <text x="144" y="165" font-size="10" font-weight="700" fill="#dc2626">maya@exmple.com</text>
+  <line x1="138" y1="150" x2="138" y2="172" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="286" y="165" class="cell">Pull Saw</text>
+  <line x1="280" y1="150" x2="280" y2="172" stroke="#cbd5e1" stroke-width="0.6"/>
+  <rect x="26" y="172" width="334" height="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="32" y="187" class="cell">103</text>
+  <rect x="63" y="173" width="74" height="20" fill="#fee2e2"/>
+  <text x="68" y="187" font-size="10" font-weight="700" fill="#dc2626">Maya C.</text>
+  <line x1="62" y1="172" x2="62" y2="194" stroke="#cbd5e1" stroke-width="0.6"/>
+  <rect x="139" y="173" width="140" height="20" fill="#fee2e2"/>
+  <text x="144" y="187" font-size="10" font-weight="700" fill="#dc2626">maya2@example.com</text>
+  <line x1="138" y1="172" x2="138" y2="194" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="286" y="187" class="cell">Dutch Oven</text>
+  <line x1="280" y1="172" x2="280" y2="194" stroke="#cbd5e1" stroke-width="0.6"/>
+  <rect x="26" y="194" width="334" height="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="32" y="209" class="cell">104</text>
+  <text x="68" y="209" class="cell">Devon B.</text>
+  <line x1="62" y1="194" x2="62" y2="216" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="144" y="209" class="cell">devon@example.com</text>
+  <line x1="138" y1="194" x2="138" y2="216" stroke="#cbd5e1" stroke-width="0.6"/>
+  <rect x="281" y="195" width="78" height="20" fill="#fef3c7"/>
+  <text x="286" y="209" font-size="10" font-weight="700" fill="#d97706">TBD??</text>
+  <line x1="280" y1="194" x2="280" y2="216" stroke="#cbd5e1" stroke-width="0.6"/>
+  <rect x="26" y="226" width="334" height="98" rx="6" fill="#ffffff" stroke="#fecaca" stroke-width="1"/>
+  <text x="36" y="245" font-size="10.5" font-weight="700" fill="#dc2626">What quietly breaks at 500+ rows:</text>
+  <text x="36" y="263" class="cell">- Update anomaly: Changing Maya&#39;s email misses older rows</text>
+  <text x="36" y="280" class="cell">- Silent typos: &quot;exmple.com&quot; &amp; &quot;Maya C.&quot; split one person in two</text>
+  <text x="36" y="297" class="cell">- No guardrails: Anyone can type &quot;TBD??&quot; or overwrite a date</text>
+  <text x="36" y="314" class="cell">- Concurrency clash: Two editors save over each other</text>
+  <rect x="390" y="42" width="354" height="296" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="402" y="64" font-size="12" font-weight="700" fill="#16a34a">B. Relational Database (Single Source of Truth)</text>
+  <text x="402" y="80" class="sm">Store each fact ONCE; link tables with Primary &amp; Foreign Keys</text>
+  <text x="402" y="98" font-size="11" font-weight="700" fill="#2563eb">members (PK: member_id)</text>
+  <rect x="402" y="104" width="330" height="22" rx="4" fill="#2563eb"/>
+  <rect x="402" y="122" width="330" height="4" fill="#2563eb"/>
+  <text x="408" y="119" class="hdr">member_id</text>
+  <text x="482" y="119" class="hdr">full_name</text>
+  <text x="580" y="119" class="hdr">email (UNIQUE)</text>
+  <rect x="402" y="126" width="330" height="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="403" y="127" width="72" height="20" fill="#eff6ff"/>
+  <text x="408" y="141" font-size="10" font-weight="700" fill="#2563eb">1</text>
+  <text x="482" y="141" class="cell">Maya Chen</text>
+  <line x1="476" y1="126" x2="476" y2="148" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="580" y="141" class="cell">maya2@example.com</text>
+  <line x1="574" y1="126" x2="574" y2="148" stroke="#cbd5e1" stroke-width="0.6"/>
+  <rect x="402" y="148" width="330" height="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="403" y="149" width="72" height="20" fill="#eff6ff"/>
+  <text x="408" y="163" font-size="10" font-weight="700" fill="#2563eb">2</text>
+  <text x="482" y="163" class="cell">Devon Brooks</text>
+  <line x1="476" y1="148" x2="476" y2="170" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="580" y="163" class="cell">devon@example.com</text>
+  <line x1="574" y1="148" x2="574" y2="170" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="402" y="188" font-size="11" font-weight="700" fill="#16a34a">loans (FK: member_id -&gt; members.member_id)</text>
+  <rect x="402" y="194" width="330" height="22" rx="4" fill="#16a34a"/>
+  <rect x="402" y="212" width="330" height="4" fill="#16a34a"/>
+  <text x="408" y="209" class="hdr">loan_id</text>
+  <text x="464" y="209" class="hdr">member_id</text>
+  <text x="536" y="209" class="hdr">item_sku</text>
+  <text x="618" y="209" class="hdr">due_at</text>
+  <rect x="402" y="216" width="330" height="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="408" y="231" class="cell">101</text>
+  <rect x="459" y="217" width="70" height="20" fill="#eff6ff"/>
+  <text x="464" y="231" font-size="10" font-weight="700" fill="#2563eb">1</text>
+  <line x1="458" y1="216" x2="458" y2="238" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="536" y="231" class="cell">PT-001</text>
+  <line x1="530" y1="216" x2="530" y2="238" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="618" y="231" class="cell">2026-10-23</text>
+  <line x1="612" y1="216" x2="612" y2="238" stroke="#cbd5e1" stroke-width="0.6"/>
+  <rect x="402" y="238" width="330" height="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="408" y="253" class="cell">102</text>
+  <rect x="459" y="239" width="70" height="20" fill="#eff6ff"/>
+  <text x="464" y="253" font-size="10" font-weight="700" fill="#2563eb">1</text>
+  <line x1="458" y1="238" x2="458" y2="260" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="536" y="253" class="cell">HT-002</text>
+  <line x1="530" y1="238" x2="530" y2="260" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="618" y="253" class="cell">2026-11-19</text>
+  <line x1="612" y1="238" x2="612" y2="260" stroke="#cbd5e1" stroke-width="0.6"/>
+  <rect x="402" y="260" width="330" height="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="408" y="275" class="cell">103</text>
+  <rect x="459" y="261" width="70" height="20" fill="#eff6ff"/>
+  <text x="464" y="275" font-size="10" font-weight="700" fill="#2563eb">1</text>
+  <line x1="458" y1="260" x2="458" y2="282" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="536" y="275" class="cell">KC-001</text>
+  <line x1="530" y1="260" x2="530" y2="282" stroke="#cbd5e1" stroke-width="0.6"/>
+  <text x="618" y="275" class="cell">2026-11-28</text>
+  <line x1="612" y1="260" x2="612" y2="282" stroke="#cbd5e1" stroke-width="0.6"/>
+  <path d="M 488 228 L 488 206 C 488 190, 420 190, 396 176 C 392 172, 392 140, 401 137" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <rect x="402" y="290" width="330" height="36" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="412" y="306" font-size="10.5" font-weight="700" fill="#16a34a">Enforced by the engine automatically:</text>
+  <text x="412" y="320" class="cell">1 update fixes all loans; invalid IDs or bad dates are rejected.</text>
+</svg>

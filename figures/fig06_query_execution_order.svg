@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="395" viewBox="0 0 760 395" role="img" fill="#0f172a">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 11.5px; font-weight: 700; fill: #475569; }
+      .lbl { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .sm { font-size: 10.5px; fill: #475569; }
+      .cell { font-size: 10px; fill: #0f172a; }
+      .hdr { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+
+  </defs>
+  <rect width="760" height="395" fill="#ffffff" rx="8"/>
+<text x="20" y="26" class="title">Why Your WHERE Clause Can&#39;t See SELECT Aliases: Written vs. Execution Order</text>
+  <text x="20" y="42" class="sm">You type SELECT first, but the database engine runs SELECT fifth—after filtering and grouping are finished.</text>
+  <text x="155" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">How You WRITE a Query</text>
+  <text x="580" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">How the Engine EVALUATES It</text>
+  <rect x="28" y="82" width="254" height="34" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="40" y="97" font-size="11" font-weight="700" fill="#d97706" class="mono">1. SELECT</text>
+  <text x="40" y="110" class="sm">Pick columns &amp; create aliases</text>
+  <path d="M 282 99.0 C 350 99.0, 370 267.0, 422 267.0" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrowSlate)"/>
+  <rect x="28" y="124" width="254" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="139" font-size="11" font-weight="700" fill="#0f172a" class="mono">2. FROM / JOIN</text>
+  <text x="40" y="152" class="sm">Pick tables &amp; combine rows</text>
+  <path d="M 282 141.0 C 350 141.0, 370 99.0, 422 99.0" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <rect x="28" y="166" width="254" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="181" font-size="11" font-weight="700" fill="#0f172a" class="mono">3. WHERE</text>
+  <text x="40" y="194" class="sm">Filter individual rows</text>
+  <path d="M 282 183.0 C 350 183.0, 370 141.0, 422 141.0" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <rect x="28" y="208" width="254" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="223" font-size="11" font-weight="700" fill="#0f172a" class="mono">4. GROUP BY</text>
+  <text x="40" y="236" class="sm">Bucket rows into groups</text>
+  <path d="M 282 225.0 C 350 225.0, 370 183.0, 422 183.0" fill="none" stroke="#cbd5e1" stroke-width="1.1" marker-end="url(#arrowSlate)"/>
+  <rect x="28" y="250" width="254" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="265" font-size="11" font-weight="700" fill="#0f172a" class="mono">5. HAVING</text>
+  <text x="40" y="278" class="sm">Filter grouped buckets</text>
+  <path d="M 282 267.0 C 350 267.0, 370 225.0, 422 225.0" fill="none" stroke="#cbd5e1" stroke-width="1.1" marker-end="url(#arrowSlate)"/>
+  <rect x="28" y="292" width="254" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="307" font-size="11" font-weight="700" fill="#0f172a" class="mono">6. ORDER BY</text>
+  <text x="40" y="320" class="sm">Sort final result rows</text>
+  <path d="M 282 309.0 C 350 309.0, 370 309.0, 422 309.0" fill="none" stroke="#cbd5e1" stroke-width="1.1" marker-end="url(#arrowSlate)"/>
+  <rect x="28" y="334" width="254" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="349" font-size="11" font-weight="700" fill="#0f172a" class="mono">7. LIMIT</text>
+  <text x="40" y="362" class="sm">Keep top N rows</text>
+  <path d="M 282 351.0 C 350 351.0, 370 351.0, 422 351.0" fill="none" stroke="#cbd5e1" stroke-width="1.1" marker-end="url(#arrowSlate)"/>
+  <rect x="428" y="82" width="304" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="440" y="97" font-size="11" font-weight="700" fill="#2563eb">Step 1: FROM / JOIN</text>
+  <text x="440" y="110" class="cell">Load tables &amp; match join keys</text>
+  <rect x="428" y="124" width="304" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="440" y="139" font-size="11" font-weight="700" fill="#2563eb">Step 2: WHERE</text>
+  <text x="440" y="152" class="cell">Drop rows that fail conditions</text>
+  <rect x="428" y="166" width="304" height="34" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="440" y="181" font-size="11" font-weight="700" fill="#16a34a">Step 3: GROUP BY</text>
+  <text x="440" y="194" class="cell">Collapse rows into summary groups</text>
+  <rect x="428" y="208" width="304" height="34" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="440" y="223" font-size="11" font-weight="700" fill="#16a34a">Step 4: HAVING</text>
+  <text x="440" y="236" class="cell">Filter groups (e.g. COUNT(*) &gt; 2)</text>
+  <rect x="428" y="250" width="304" height="34" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="440" y="265" font-size="11" font-weight="700" fill="#d97706">Step 5: SELECT</text>
+  <text x="440" y="278" class="cell">Compute expressions &amp; aliases!</text>
+  <rect x="428" y="292" width="304" height="34" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="440" y="307" font-size="11" font-weight="700" fill="#0f172a">Step 6: ORDER BY</text>
+  <text x="440" y="320" class="cell">Sort output (aliases work here!)</text>
+  <rect x="428" y="334" width="304" height="34" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="440" y="349" font-size="11" font-weight="700" fill="#0f172a">Step 7: LIMIT / OFFSET</text>
+  <text x="440" y="362" class="cell">Slice final page of rows</text>
+  <rect x="28" y="370" width="704" height="20" rx="4" fill="#f8fafc"/>
+  <text x="380" y="384" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">Practical rule: Aliases created in Step 5 (SELECT) work in ORDER BY (Step 6), but NOT in WHERE (Step 2)!</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="385" viewBox="0 0 760 385" role="img" fill="#0f172a">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 11.5px; font-weight: 700; fill: #475569; }
+      .lbl { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .sm { font-size: 10.5px; fill: #475569; }
+      .cell { font-size: 10px; fill: #0f172a; }
+      .hdr { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+
+  </defs>
+  <rect width="760" height="385" fill="#ffffff" rx="8"/>
+<text x="20" y="26" class="title">Database Backup &amp; Point-in-Time Recovery (PITR) Architecture</text>
+  <text x="20" y="42" class="sm">Two complementary layers—plus the rule that matters most: a backup you never restored is just a wish.</text>
+  <rect x="20" y="60" width="166" height="190" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="103" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">Primary Database</text>
+  <text x="103" y="100" text-anchor="middle" class="sm">(PostgreSQL 19)</text>
+  <rect x="34" y="114" width="138" height="44" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="103" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Data Files (Heap)</text>
+  <text x="103" y="148" text-anchor="middle" class="sm">Tables &amp; Indexes</text>
+  <rect x="34" y="170" width="138" height="62" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
+  <text x="103" y="189" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">Write-Ahead Log</text>
+  <text x="103" y="204" text-anchor="middle" class="sm">(WAL segments)</text>
+  <text x="103" y="220" text-anchor="middle" font-size="10" fill="#475569">Every change logged</text>
+  <rect x="234" y="60" width="506" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="248" y="80" font-size="11.5" font-weight="700" fill="#0f172a">Layer 1: Logical Snapshot (pg_dump / sqlite3 .backup)</text>
+  <text x="248" y="98" class="cell">Portable SQL/custom dump taken nightly. Great for major-version upgrades, staging</text>
+  <text x="248" y="114" class="cell">copies, and single-table recovery. Limitation: loses writes made AFTER last dump.</text>
+  <line x1="186" y1="96" x2="230" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)"/>
+  <rect x="234" y="146" width="506" height="122" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+  <text x="248" y="166" font-size="11.5" font-weight="700" fill="#16a34a">Layer 2: Physical Base Backup + WAL Archive (Point-in-Time Recovery)</text>
+  <rect x="248" y="178" width="112" height="44" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="304" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">Base Backup</text>
+  <text x="304" y="211" text-anchor="middle" class="sm">Sun 02:00 UTC</text>
+  <rect x="374" y="182" width="56" height="36" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
+  <text x="402" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">WAL 01</text>
+  <line x1="362" y1="200" x2="372" y2="200" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <rect x="442" y="182" width="56" height="36" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
+  <text x="470" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">WAL 02</text>
+  <line x1="430" y1="200" x2="440" y2="200" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <rect x="510" y="182" width="56" height="36" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
+  <text x="538" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">WAL 03</text>
+  <line x1="498" y1="200" x2="508" y2="200" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <line x1="590" y1="176" x2="590" y2="226" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="3 2"/>
+  <rect x="598" y="178" width="130" height="44" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="663" y="196" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">14:32:18 Accident!</text>
+  <text x="663" y="211" text-anchor="middle" font-size="10" fill="#dc2626">DROP TABLE loans;</text>
+  <text x="248" y="246" font-size="10.2" font-weight="700" fill="#16a34a">PITR Recovery Target: 14:32:17 UTC (1 second BEFORE the accidental DROP)</text>
+  <text x="248" y="260" class="sm">Replay Base Backup + WAL stream up to target timestamp -&gt; near-zero data loss!</text>
+  <line x1="186" y1="202" x2="230" y2="202" stroke="#16a34a" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <rect x="20" y="284" width="720" height="84" rx="8" fill="#0f172a"/>
+  <text x="36" y="306" font-size="11.5" font-weight="700" fill="#ffffff">The 3-2-1 Rule + Monthly Automated Restore Drill</text>
+  <rect x="36" y="316" width="152" height="40" rx="5" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+  <text x="112.0" y="333" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">3 Copies</text>
+  <text x="112.0" y="348" text-anchor="middle" font-size="10" fill="#e2e8f0">Primary + 2 backups</text>
+  <rect x="202" y="316" width="166" height="40" rx="5" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+  <text x="285.0" y="333" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">2 Storage Types</text>
+  <text x="285.0" y="348" text-anchor="middle" font-size="10" fill="#e2e8f0">Local disk + object store</text>
+  <rect x="382" y="316" width="166" height="40" rx="5" fill="#1e293b" stroke="#475569" stroke-width="0.8"/>
+  <text x="465.0" y="333" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1 Off-Site / Immutable</text>
+  <text x="465.0" y="348" text-anchor="middle" font-size="10" fill="#e2e8f0">Survives fire &amp; ransomware</text>
+  <rect x="562" y="316" width="164" height="40" rx="5" fill="#16a34a" stroke="#475569" stroke-width="0.8"/>
+  <text x="644.0" y="333" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Tested Restore!</text>
+  <text x="644.0" y="348" text-anchor="middle" font-size="10" fill="#e2e8f0">Restore to scratch DB monthly</text>
+</svg>

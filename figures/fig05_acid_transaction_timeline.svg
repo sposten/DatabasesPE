@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" role="img" fill="#0f172a">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 11.5px; font-weight: 700; fill: #475569; }
+      .lbl { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .sm { font-size: 10.5px; fill: #475569; }
+      .cell { font-size: 10px; fill: #0f172a; }
+      .hdr { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+
+  </defs>
+  <rect width="760" height="390" fill="#ffffff" rx="8"/>
+<text x="20" y="26" class="title">Concurrent Checkouts: Why Transactions &amp; Row Locks Prevent Double-Booking</text>
+  <text x="20" y="42" class="sm">Two members click &quot;Borrow Hammer Drill (PT-001)&quot; within 2 milliseconds of each other.</text>
+  <rect x="18" y="54" width="354" height="320" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="30" y="75" font-size="11.5" font-weight="700" fill="#dc2626">A. Without Locking (Classic Race Condition)</text>
+  <rect x="44" y="88" width="124" height="24" rx="5" fill="#0f172a"/><text x="106" y="104" text-anchor="middle" class="hdr">Session A (Maya)</text>
+  <rect x="224" y="88" width="124" height="24" rx="5" fill="#475569"/><text x="286" y="104" text-anchor="middle" class="hdr">Session B (Sam)</text>
+  <line x1="106" y1="112" x2="106" y2="328" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="286" y1="112" x2="286" y2="328" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="36" y="126" width="144" height="28" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="108.0" y="144" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">t1: SELECT status -&gt; 'available'</text>
+  <rect x="214" y="160" width="146" height="28" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+  <text x="287.0" y="178" text-anchor="middle" font-size="10" font-weight="600" fill="#d97706">t2: SELECT status -&gt; 'available'!</text>
+  <rect x="36" y="200" width="144" height="28" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="108.0" y="218" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">t3: INSERT loan for Maya</text>
+  <rect x="214" y="236" width="146" height="28" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.1"/>
+  <text x="287.0" y="254" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">t4: INSERT loan for Sam</text>
+  <rect x="32" y="284" width="326" height="76" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="44" y="303" font-size="11" font-weight="700" fill="#dc2626">RESULT: CORRUPT DATA (DOUBLE-BOOKED)</text>
+  <text x="44" y="320" class="cell">Both sessions saw &quot;available&quot; before either wrote.</text>
+  <text x="44" y="336" class="cell">Now two people own the exact same physical drill!</text>
+  <text x="44" y="352" class="cell">Zero SQL errors were raised unless constrained.</text>
+  <rect x="388" y="54" width="354" height="320" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="400" y="75" font-size="11.5" font-weight="700" fill="#16a34a">B. Transaction + SELECT ... FOR UPDATE</text>
+  <rect x="414" y="88" width="124" height="24" rx="5" fill="#2563eb"/><text x="476" y="104" text-anchor="middle" class="hdr">Session A (Maya)</text>
+  <rect x="594" y="88" width="124" height="24" rx="5" fill="#475569"/><text x="656" y="104" text-anchor="middle" class="hdr">Session B (Sam)</text>
+  <line x1="476" y1="112" x2="476" y2="328" stroke="#86efac" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="656" y1="112" x2="656" y2="328" stroke="#86efac" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="402" y="122" width="152" height="28" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="478.0" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="#2563eb">t1: BEGIN; FOR UPDATE (LOCKS)</text>
+  <rect x="580" y="156" width="152" height="28" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="656.0" y="174" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">t2: BEGIN; FOR UPDATE (WAITS...)</text>
+  <rect x="402" y="192" width="152" height="28" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="478.0" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">t3: INSERT loan; COMMIT;</text>
+  <rect x="580" y="228" width="152" height="28" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+  <text x="656.0" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">t4: Sees loan exists -&gt; ROLLBACK</text>
+  <path d="M 554 206 L 578 238" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+  <rect x="402" y="284" width="326" height="76" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="414" y="303" font-size="11" font-weight="700" fill="#16a34a">RESULT: 100% CONSISTENT INVENTORY</text>
+  <text x="414" y="320" class="cell">Session B pauses briefly until Session A commits.</text>
+  <text x="414" y="336" class="cell">Sam cleanly gets &quot;Already checked out - join waitlist?&quot;</text>
+  <text x="414" y="352" class="cell">Bonus belt-and-suspenders: partial UNIQUE index.</text>
+</svg>

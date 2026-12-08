@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="355" viewBox="0 0 760 355" role="img" fill="#0f172a">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 11.5px; font-weight: 700; fill: #475569; }
+      .lbl { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .sm { font-size: 10.5px; fill: #475569; }
+      .cell { font-size: 10px; fill: #0f172a; }
+      .hdr { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+
+  </defs>
+  <rect width="760" height="355" fill="#ffffff" rx="8"/>
+<text x="20" y="26" class="title">Full Table Scan O(n) vs. B-Tree Index Lookup O(log n)</text>
+  <text x="20" y="42" class="sm">Query: SELECT * FROM members WHERE member_id = 4281;  (on a 1,000,000-row table)</text>
+  <rect x="18" y="56" width="724" height="92" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <text x="30" y="75" font-size="11.5" font-weight="700" fill="#dc2626">A. Without an Index: Sequential / Full Table Scan — O(n)</text>
+  <text x="30" y="91" class="sm">Engine reads every single disk page from start to finish checking if member_id = 4281</text>
+  <rect x="30" y="100" width="92" height="38" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1"/>
+  <text x="76.0" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Page 1</text>
+  <text x="76.0" y="130" text-anchor="middle" font-size="10" fill="#475569">(1..250)</text>
+  <line x1="124" y1="119" x2="134" y2="119" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <rect x="136" y="100" width="92" height="38" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1"/>
+  <text x="182.0" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Page 2</text>
+  <text x="182.0" y="130" text-anchor="middle" font-size="10" fill="#475569">(251..500)</text>
+  <line x1="230" y1="119" x2="240" y2="119" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <rect x="242" y="100" width="92" height="38" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1"/>
+  <text x="288.0" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Page 3</text>
+  <text x="288.0" y="130" text-anchor="middle" font-size="10" fill="#475569">(501..750)</text>
+  <line x1="336" y1="119" x2="346" y2="119" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <rect x="348" y="100" width="40" height="38" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1"/>
+  <text x="368.0" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">...</text>
+  <line x1="390" y1="119" x2="400" y2="119" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <rect x="402" y="100" width="92" height="38" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="448.0" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">Page 18</text>
+  <text x="448.0" y="130" text-anchor="middle" font-size="10" fill="#475569">(4251..4500)</text>
+  <line x1="496" y1="119" x2="506" y2="119" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <rect x="508" y="100" width="40" height="38" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1"/>
+  <text x="528.0" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">...</text>
+  <line x1="550" y1="119" x2="560" y2="119" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <rect x="562" y="100" width="92" height="38" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1"/>
+  <text x="608.0" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Page 4000</text>
+  <text x="608.0" y="130" text-anchor="middle" font-size="10" fill="#475569">(999k..1M)</text>
+  <rect x="18" y="162" width="724" height="178" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="30" y="182" font-size="11.5" font-weight="700" fill="#16a34a">B. With a B-Tree Index: Logarithmic Tree Traversal — O(log n)  (3-4 page reads for 1M rows!)</text>
+  <rect x="275" y="194" width="210" height="32" rx="6" fill="#2563eb" />
+  <text x="380" y="208" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Root Page (Level 0)</text>
+  <text x="380" y="221" text-anchor="middle" font-size="10" fill="#dbeafe">&lt; 5000   |   5000..500000   |   &gt; 500000</text>
+  <rect x="70" y="246" width="170" height="32" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="155" y="260" text-anchor="middle" font-size="10" font-weight="700" fill="#2563eb">Branch A (Level 1)</text>
+  <text x="155" y="273" text-anchor="middle" font-size="10" fill="#0f172a">1 .. 4999</text>
+  <rect x="295" y="246" width="170" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="380" y="260" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Branch B (Level 1)</text>
+  <text x="380" y="273" text-anchor="middle" font-size="10" fill="#64748b">5000 .. 500000</text>
+  <rect x="520" y="246" width="170" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="605" y="260" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Branch C (Level 1)</text>
+  <text x="605" y="273" text-anchor="middle" font-size="10" fill="#64748b">500001 .. 1000000</text>
+  <line x1="320" y1="226" x2="180" y2="245" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <line x1="380" y1="226" x2="380" y2="245" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arrowSlate)"/>
+  <line x1="440" y1="226" x2="580" y2="245" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arrowSlate)"/>
+  <rect x="40" y="296" width="230" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="155" y="311" text-anchor="middle" font-size="10" font-weight="700" fill="#2563eb">Leaf Page (Level 2 — sorted keys)</text>
+  <text x="155" y="324" text-anchor="middle" font-size="10" fill="#0f172a">4280 | [4281 -&gt; Page 18, Slot 31] | 4282</text>
+  <line x1="155" y1="278" x2="155" y2="294" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <line x1="270" y1="313" x2="380" y2="313" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <text x="325" y="306" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">Direct pointer</text>
+  <rect x="385" y="296" width="335" height="34" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="552" y="311" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16a34a">Table Heap Page 18, Slot 31 -&gt; Row Found!</text>
+  <text x="552" y="324" text-anchor="middle" font-size="10" fill="#475569">Total reads: 4 pages (~0.08 ms) instead of 4,000 pages</text>
+</svg>
