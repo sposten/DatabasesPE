@@ -574,11 +574,11 @@ Even small `ALTER TABLE` statements can briefly lock a busy production table if 
 
 SQL is a **declarative** language: you describe *what* rows you want, not *how* to loop through disk blocks to fetch them. That makes reading basic SQL feel almost like reading plain English—until one sneaky quirk confuses every single beginner.
 
-#### Why Your `WHERE` Clause Can't See `SELECT` Aliases
+#### When Can You Use a `SELECT` Alias in `WHERE`?
 Look at this completely reasonable-looking query:
 
 ```sql
--- FAILS with "no such column: replacement_dollars"!
+-- SQLite accepts this extension. PostgreSQL rejects the alias in WHERE.
 SELECT
     sku,
     title,
@@ -587,14 +587,14 @@ FROM items
 WHERE replacement_dollars > 50;
 ```
 
-Why did the database complain that `replacement_dollars` doesn't exist when you literally defined it two lines earlier? Because **SQL is NOT executed top-to-bottom!**
+If this worked in SQLite, why would PostgreSQL complain that `replacement_dollars` does not exist? SQLite lets you refer to a result alias in `WHERE` as an extension. Relying on that behavior makes the query harder to move between databases.
 
-You *write* `SELECT` first, like a headline at the top of a newspaper article, yet the query engine evaluates `FROM` and `WHERE` long before it ever computes the expressions inside `SELECT`.
+Use the logical order below to reason about portable SQL. The optimizer can choose a different physical plan.
 
 ![Written SQL clause order compared against actual database engine evaluation order](figures/fig06_query_execution_order.svg)
-*Figure 3. Written SQL order (left) vs. actual logical evaluation order (right). Because `SELECT` runs in Step 5, column aliases are invisible to `WHERE` (Step 2) and `HAVING` (Step 4), yet visible to `ORDER BY` (Step 6).*
+*Figure 3. Written clause order (left) and logical order (right). For portable queries, use the input expression in `WHERE` and the result alias in `ORDER BY`.*
 
-Once you internalize that 7-step execution pipeline (`FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT`), half of SQL's "weird errors" disappear overnight. To filter on `replacement_cost_cents / 100.0`, either repeat the expression in `WHERE` (`WHERE replacement_cost_cents > 5000`—which is also faster because an index can use it!) or wrap the calculation in a CTE (§16).
+To filter on the dollar value, compare the original cents column directly (`WHERE replacement_cost_cents > 5000`). That also gives the planner the option of using an index on that column. Or compute the alias in a CTE (§16) and filter on it in the outer query.
 
 #### Filtering, Sorting & Avoiding `SELECT *` in Production
 Here are the everyday `SELECT` building blocks you will reach for constantly:
@@ -634,7 +634,7 @@ ORDER BY item_id ASC
 LIMIT 20;
 ```
 
-> **Try It Yourself (3 mins):** In `sqlite3 :memory:`, create a table `nums(n INTEGER PRIMARY KEY)` and insert values 1 through 5. Run `SELECT n, n * 10 AS big FROM nums WHERE big > 20;` and observe the error; then run `SELECT n, n * 10 AS big FROM nums WHERE n * 10 > 20 ORDER BY big DESC;` to see execution order in action.
+> **Try It Yourself (3 mins):** In `sqlite3 :memory:`, create a table `nums(n INTEGER PRIMARY KEY)` and insert values 1 through 5. Run `SELECT n, n * 10 AS big FROM nums WHERE big > 20;` and then `SELECT n, n * 10 AS big FROM nums WHERE n * 10 > 20 ORDER BY big DESC;`. Do they return the same rows? Which query works in both SQLite and PostgreSQL? Which guarantees the order?
 
 ---
 
@@ -2020,7 +2020,7 @@ When a production database misbehaves, adrenaline makes people reboot servers bl
 - **§6 (Constraint rejections):** Inserting `price_cents = -50` fails with `CHECK constraint failed: price_cents > 0`; inserting `category_id = 999` (with `PRAGMA foreign_keys = ON;`) fails with `FOREIGN KEY constraint failed`.
 - **§7 (Course Registration ERD):** `instructors 1:N courses` (`courses.instructor_id` FK); `students M:N courses` via junction table `enrollments(student_id FK, course_id FK, enrolled_at, grade, PRIMARY KEY (student_id, course_id))`.
 - **§10 (Invalid JSON check):** Inserting `'not valid json'` into `specs` fails immediately with `CHECK constraint failed: json_valid(specs)`.
-- **§12 (Alias in `WHERE` vs. `ORDER BY`):** `WHERE big > 20` fails with `no such column: big` because `WHERE` runs in Step 2 before `SELECT` defines `big` in Step 5; filtering with `WHERE n * 10 > 20` succeeds and `ORDER BY big DESC` works because `ORDER BY` runs in Step 6.
+- **§12 (Alias in `WHERE` vs. `ORDER BY`):** SQLite returns the same three pairs in both queries. Only the second guarantees the order `(5, 50), (4, 40), (3, 30)`. It also works in PostgreSQL because it filters on the expression and uses the alias only for sorting.
 - **§15 (`AVG` with `NULL`):** `AVG(v)` returns `15.0` (summing `10 + 20 = 30` divided by **2** non-`NULL` rows!), while `SUM(v) * 1.0 / COUNT(*)` returns `10.0` (dividing by all **3** rows).
 - **§17 (Window function sales):** Output rows are `Mon | 100 | 100 | NULL`, `Tue | 150 | 250 | 50`, `Wed | 90 | 340 | -60`, `Thu | 210 | 550 | 120`.
 - **§26 (Waiting reservations query):**
